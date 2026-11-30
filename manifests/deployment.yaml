@@ -12,6 +12,10 @@ spec:
       labels:
         app: nginx-demo
     spec:
+      nodeSelector:
+        workload: production
+      imagePullSecrets:
+        - name: registry-credentials
       containers:
         - name: nginx
           image: nginx:alpine
